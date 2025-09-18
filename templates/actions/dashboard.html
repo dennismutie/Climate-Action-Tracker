@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Climate Impact</h2>
+<p><strong>Total CO2 Saved:</strong> {{ total_co2 }} kg</p>
+<p><strong>Total Points Earned:</strong> {{ total_points }}</p>
+<h3>CO2 Savings and Points by Category</h3>
+<canvas id="co2Chart" width="400" height="200"></canvas>
+<script>
+    const ctx = document.getElementById('co2Chart').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [{% for cat in categories %}'{{ cat.category }}',{% endfor %}],
+            datasets: [
+                {
+                    label: 'CO2 Saved (kg)',
+                    data: [{% for cat in categories %}{{ cat.total_co2 }},{% endfor %}],
+                    backgroundColor: 'rgba(40, 167, 69, 0.5)',
+                    borderColor: 'rgba(40, 167, 69, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Points',
+                    data: [{% for cat in categories %}{{ cat.total_points }},{% endfor %}],
+                    backgroundColor: 'rgba(0, 123, 255, 0.5)',
+                    borderColor: 'rgba(0, 123, 255, 1)',
+                    borderWidth: 1
+                }
+            ]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+{% endblock %}
